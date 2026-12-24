@@ -22,7 +22,6 @@ label start:
     n "yo careful bro le grues and such"
 
     show nussbaum thinking at holy_dodge
-
     n "heh dodged ya grues"
 
     hide nussbaum

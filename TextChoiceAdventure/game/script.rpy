@@ -196,7 +196,7 @@ label explore_checkFloor_openDoor_noEnterHouse_leaveCreature_giveUp:
     "He'd rather kill you than watch you not being entertaining for him."
 
     "He teleports behind you."
-    "??" "We do a little bit of trolling\"."
+    "??" "We do a little bit of trolling."
     "He kills you."
 
     if wait_over:

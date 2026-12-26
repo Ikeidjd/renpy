@@ -1,11 +1,23 @@
-﻿define quick_fade = Fade(0.25, 0, 0.25)
+﻿define quick_fade = Fade(0.25, 0.0, 0.25)
+
+define wait_count = 0
+define wait_over = False
+
+init:
+    python:
+        class Ending:
+            Waiting = "Bad ending 1: No initiative."
+            KnowTooMuch = "Bad ending 2: You know too much"
+            Loop = "Bad ending 3: The loop"
+            GiveUp = "Bad ending 4: Too boring."
+            Escape = "Doesn't-matter ending: \"Let's just forget that, shall we?\""
 
 transform key_transform:
     xalign 0.5
     yalign 0.69
 
 label start:
-    scene bg start
+    scene bg day
 
     "You wake up in an unfamiliar place."
     "It doesn't seem particularly strange at first glance; you just haven't seen it before."
@@ -92,13 +104,13 @@ label explore_checkFloor_openDoor_enterHouse:
     "??" "You weren't meant to see that."
     "It kills you."
 
-    "Bad ending 1: You know too much."
+    "[Ending.KnowTooMuch]"
     return
 
 label explore_checkFloor_openDoor_noEnterHouse:
     "You decide not to enter the room."
 
-    scene bg start
+    scene bg day
     show necoconeco normal at key_transform
     with quick_fade
 
@@ -121,18 +133,18 @@ label explore_checkFloor_openDoor_noEnterHouse_intimidateCreature:
     "Visibly annoyed, it kills you."
     "That's what it thinks, because you're actually alive."
 
-    scene bg start
+    scene bg day
     with quick_fade
 
     "In reality, you just faint and wake up in a place you've never seen before."
     "It doesn't seem particularly strange at first glance; you just haven't seen it before."
     "What do you do?"
 
-    "Bad ending 2: The loop."
+    "[Ending.Loop]"
     return
 
 label explore_checkFloor_openDoor_noEnterHouse_leaveCreature:
-    scene bg start
+    scene bg day
     show obj wall at key_transform
     with quick_fade
 
@@ -173,20 +185,24 @@ label explore_checkFloor_openDoor_noEnterHouse_leaveCreature_intoWall:
     "??" "I'll let him free."
     "??" "For now...."
 
-    "Doesn't-matter ending: \"Let's just forget that, shall we?\""
+    "[Ending.Escape]"
     return
 
 label explore_checkFloor_openDoor_noEnterHouse_leaveCreature_giveUp:
     "You give up."
     "He isn't happy."
-    "You were very close to escape yet you gave up."
+    if not wait_over:
+        "You were so close to escaping yet you gave up."
     "He'd rather kill you than watch you not being entertaining for him."
 
     "He teleports behind you."
     "??" "We do a little bit of trolling\"."
     "He kills you."
 
-    "Bad ending 3: Too boring."
+    if wait_over:
+        "[Ending.Waiting]"
+    else:
+        "[Ending.GiveUp]"
     return
 
 label explore_checkFloor_noOpenDoor:
@@ -198,5 +214,28 @@ label explore_keepExploring:
     return
 
 label wait:
-    "INCOMPLETE"
+    $ fade_time = 1.0 - wait_count * 0.25
+    $ wait_fade = Fade(fade_time, 0, fade_time)
+    $ wait_count += 1
+    $ wait_over = wait_count > 3
+
+    scene bg night
+    with wait_fade
+
+    pause fade_time
+
+    scene bg day
+    with wait_fade
+
+    if wait_over:
+        jump explore_checkFloor_openDoor_noEnterHouse_leaveCreature_giveUp
+    else:
+        menu:
+            "Keep waiting?"
+
+            "Yes":
+                jump wait
+            "No":
+                jump explore
+
     return

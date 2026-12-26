@@ -8,11 +8,11 @@ define wait_over = False
 init:
     python:
         class Ending:
-            Waiting = "Bad ending 1: No initiative."
+            Waiting     = "Bad ending 1: No initiative."
             KnowTooMuch = "Bad ending 2: You know too much."
-            Loop = "Bad ending 3: The loop."
-            GiveUp = "Bad ending 4: Too boring."
-            Escape = "Doesn't-matter ending: \"Let's just forget that, shall we?\"."
+            Loop        = "Bad ending 3: The loop."
+            GiveUp      = "Bad ending 4: Too boring."
+            Escape      = "Doesn't-matter ending: \"Let's just forget that, shall we?\"."
 
 transform key_transform:
     xalign 0.5

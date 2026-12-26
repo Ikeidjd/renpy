@@ -1,4 +1,6 @@
 ﻿define quick_fade = Fade(0.25, 0.0, 0.25)
+define slow_fade = Fade(1.0, 0.0, 1.0)
+define quick_dissolve = Dissolve(0.5)
 
 define wait_count = 0
 define wait_over = False
@@ -7,10 +9,10 @@ init:
     python:
         class Ending:
             Waiting = "Bad ending 1: No initiative."
-            KnowTooMuch = "Bad ending 2: You know too much"
-            Loop = "Bad ending 3: The loop"
+            KnowTooMuch = "Bad ending 2: You know too much."
+            Loop = "Bad ending 3: The loop."
             GiveUp = "Bad ending 4: Too boring."
-            Escape = "Doesn't-matter ending: \"Let's just forget that, shall we?\""
+            Escape = "Doesn't-matter ending: \"Let's just forget that, shall we?\"."
 
 transform key_transform:
     xalign 0.5
@@ -55,12 +57,12 @@ label explore:
 label explore_checkFloor:
     hide obj mysterious
     show obj key at key_transform
-    with quick_fade
+    with quick_dissolve
 
     "The mysterious object is a key."
     "You keep it."
 
-    hide obj key
+    scene bg day
     show obj door at key_transform
     with quick_fade
 
@@ -79,7 +81,7 @@ label explore_checkFloor:
 label explore_checkFloor_openDoor:
     play sound door_open
     show obj door open
-    with quick_fade
+    with quick_dissolve
 
     "Opening the door leads you to a seemingly normal room."
 
@@ -130,13 +132,18 @@ label explore_checkFloor_openDoor_noEnterHouse_intimidateCreature:
     show necoconeco angry at key_transform
 
     "The creature notices you \"intimidating\" it."
-    "Visibly annoyed, it kills you."
-    "That's what it thinks, because you're actually alive."
+
+    play sound necoconeco_attack volume 0.5
+    show necoconeco angry:
+        ease 0.75 zoom 32.0
+
+    "It jumps at you and tries to kill you."
 
     scene bg day
-    with quick_fade
+    with slow_fade
 
-    "In reality, you just faint and wake up in a place you've never seen before."
+    "But you're alive..."
+    "You wake up in a place you've never seen before."
     "It doesn't seem particularly strange at first glance; you just haven't seen it before."
     "What do you do?"
 

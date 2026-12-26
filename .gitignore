@@ -25,12 +25,11 @@
 /dialogue.txt
 /strings.json
 
-
 # Keystore files used for signing Android apps.
 /*.keystore
 
-.vscode
-
 # I'm using the default gui, so committing it would be wasteful
 **/gui/
+
 *.aseprite
+.vscode
